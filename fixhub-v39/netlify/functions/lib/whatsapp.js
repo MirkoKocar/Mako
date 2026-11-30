@@ -20,7 +20,7 @@ function errorCorto(e) {
 
 // Versión de este archivo. Aparece en los errores guardados: si NO ves esta marca en
 // notificaciones_whatsapp.error, el sitio todavía está corriendo código viejo (falta publicar de nuevo).
-const WA_BUILD = 'wa-b1'
+const WA_BUILD = 'wa-b2'
 
 // Las variables de Netlify a veces quedan con espacios, saltos de línea o comillas al pegarlas.
 const limpiar = (v) => String(v ?? '').trim().replace(/^["']+|["']+$/g, '').trim()
@@ -86,7 +86,12 @@ async function enviarMeta({ to, plantilla, variables, sufijoBoton }) {
         template: { name: nombre, language: { code: process.env.WHATSAPP_TEMPLATE_LANG || 'es_AR' }, components } }),
     })
     const data = await res.json().catch(() => ({}))
-    if (!res.ok) return { ok: false, canal: 'meta', error: errorCorto(data?.error?.message || `HTTP ${res.status}`) }
+    if (!res.ok) {
+      // Incluye el código de Meta (ej. 131030 = el celular no está en la lista de prueba, 132001 = la plantilla no existe)
+      const er = data?.error || {}
+      const cod = er.code ? `[${er.code}${er.error_subcode ? '/' + er.error_subcode : ''}] ` : ''
+      return { ok: false, canal: 'meta', error: errorCorto(`${cod}${er.error_user_msg || er.message || `HTTP ${res.status}`} | ${WA_BUILD} meta plantilla=${nombre}`) }
+    }
     return { ok: true, canal: 'meta', sid: data?.messages?.[0]?.id || null }
   } catch (e) { return { ok: false, canal: 'meta', error: errorCorto(e) } }
 }
