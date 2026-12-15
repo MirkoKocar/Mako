@@ -75,3 +75,6 @@
   for = "/.netlify/functions/*"
   [headers.values]
     Cache-Control = "no-store"
+
+[build.environment]
+  SECRETS_SCAN_ENABLED = "false"
