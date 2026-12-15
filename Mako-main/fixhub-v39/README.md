@@ -216,4 +216,4 @@ La d) dice "sigue esperando tu respuesta", que no cuadra con un trabajo ya acept
 9. Un número de 8+ dígitos (ej. un monto de $12.500.000) en el chat se retiene como si fuera teléfono; el admin lo libera.
 10. Límite de intentos por IP: 20 tokens inexistentes cada 15 min (solo cuenta intentos de adivinar, no el uso normal).
 11. No hay chequeo de `Origin` en `trabajo-link` (el token es la credencial).
-.
+..
