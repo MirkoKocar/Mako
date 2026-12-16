@@ -20,7 +20,7 @@ function errorCorto(e) {
 
 // Versión de este archivo. Aparece en los errores guardados: si NO ves esta marca en
 // notificaciones_whatsapp.error, el sitio todavía está corriendo código viejo (falta publicar de nuevo).
-const WA_BUILD = 'wa-b2'
+const WA_BUILD = 'wa-b3'
 
 // Las variables de Netlify a veces quedan con espacios, saltos de línea o comillas al pegarlas.
 const limpiar = (v) => String(v ?? '').trim().replace(/^["']+|["']+$/g, '').trim()
@@ -78,11 +78,12 @@ async function enviarMeta({ to, plantilla, variables, sufijoBoton }) {
   const nombre = process.env[`META_TEMPLATE_${plantilla.toUpperCase()}`] || plantilla
   const components = [{ type: 'body', parameters: variables.map(v => ({ type: 'text', text: String(v) })) }]
   if (sufijoBoton) components.push({ type: 'button', sub_type: 'url', index: '0', parameters: [{ type: 'text', text: String(sufijoBoton) }] })
+  const destino = to.replace(/\D/g, '').replace(/^54(?!9)(\d{10})$/, '549$1')
   try {
     const res = await fetch(`https://graph.facebook.com/v20.0/${phoneId}/messages`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messaging_product: 'whatsapp', to: to.replace(/\D/g, ''), type: 'template',
+      body: JSON.stringify({ messaging_product: 'whatsapp', to: destino, type: 'template',
         template: { name: nombre, language: { code: process.env.WHATSAPP_TEMPLATE_LANG || 'es_AR' }, components } }),
     })
     const data = await res.json().catch(() => ({}))
@@ -104,4 +105,4 @@ async function enviarPlantilla({ numero, plantilla, variables = [], sufijoBoton 
   return proveedorActivo() === 'meta' ? enviarMeta(args) : enviarTwilio(args)
 }
 
-
+module.exports = { enviarPlantilla, proveedorActivo }
