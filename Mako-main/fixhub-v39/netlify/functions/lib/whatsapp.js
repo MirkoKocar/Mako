@@ -104,7 +104,4 @@ async function enviarPlantilla({ numero, plantilla, variables = [], sufijoBoton 
   return proveedorActivo() === 'meta' ? enviarMeta(args) : enviarTwilio(args)
 }
 
-module.exports = { enviarPlantilla, proveedorActivo }
-if (to.startsWith('54') && !to.startsWith('549') && to.length === 12) {
-  to = '549' + to.slice(2);
-}
+
