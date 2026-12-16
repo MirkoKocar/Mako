@@ -105,3 +105,6 @@ async function enviarPlantilla({ numero, plantilla, variables = [], sufijoBoton 
 }
 
 module.exports = { enviarPlantilla, proveedorActivo }
+if (to.startsWith('54') && !to.startsWith('549') && to.length === 12) {
+  to = '549' + to.slice(2);
+}
