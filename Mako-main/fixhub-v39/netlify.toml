@@ -77,4 +77,4 @@
     Cache-Control = "no-store"
 
 [build.environment]
-  SECRETS_SCAN_ENABLED = "false"
+  SECRETS_SCAN_ENABLED = "false" 
